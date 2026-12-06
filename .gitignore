@@ -76,3 +76,6 @@ yarn-error.log*
 
 # Miscellaneous local artifacts
 nul
+
+# Local /drive contract run logs
+.contract-runs/

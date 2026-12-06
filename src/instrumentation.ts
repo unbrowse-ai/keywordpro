@@ -42,7 +42,7 @@ export async function register() {
     }
 
     const optionalWarnings: string[] = [];
-    if (!process.env.DATAFORSEO_LOGIN || !process.env.DATAFORSEO_PASSWORD) {
+    if (!process.env.UNBROWSE_NODE || !process.env.UNBROWSE_AGENT_TOKEN) {
       optionalWarnings.push('DataForSEO credentials (or add them in Connections)');
     }
     if (!process.env.REDIS_URL) {

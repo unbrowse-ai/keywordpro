@@ -1,3 +1,4 @@
+import { checkUnbrowseHealth } from '@/lib/research/clients/unbrowse';
 'use server';
 
 import { getDb } from '@/db';
@@ -102,7 +103,7 @@ export const getConnections = userActionClient.action(async ({ ctx }) => {
     configured,
     env: {
       dataforseo: Boolean(
-        process.env.DATAFORSEO_LOGIN && process.env.DATAFORSEO_PASSWORD,
+        process.env.UNBROWSE_NODE || 'http://127.0.0.1:7788',
       ),
     },
   };
@@ -154,38 +155,25 @@ export const testConnection = userActionClient
     const creds = await getApiCredentials(userId);
 
     try {
-      const login =
-        creds?.dataforseoLogin?.trim() || process.env.DATAFORSEO_LOGIN;
-      const password =
-        creds?.dataforseoPassword?.trim() || process.env.DATAFORSEO_PASSWORD;
-      if (!login || !password) {
-        return { success: false, error: 'No DataForSEO credentials set.' };
-      }
-      const auth = Buffer.from(`${login}:${password}`).toString('base64');
-      const res = await fetch(
-        'https://api.dataforseo.com/v3/appendix/user_data',
-        { headers: { Authorization: `Basic ${auth}` } },
-      );
-      if (!res.ok) {
+      const nodeUrl =
+        creds?.dataforseoLogin?.trim() ||
+        process.env.UNBROWSE_NODE ||
+        'http://127.0.0.1:7788';
+      const agentToken =
+        creds?.dataforseoPassword?.trim() ||
+        process.env.UNBROWSE_AGENT_TOKEN ||
+        '';
+      const health = await checkUnbrowseHealth(nodeUrl, agentToken, 10_000);
+      if (!health.ok) {
         return {
           success: false,
-          error: `DataForSEO returned ${res.status}.`,
+          error: `Unbrowse node unreachable at ${nodeUrl}: ${health.error ?? 'error'}`,
         };
       }
-      // user_data carries the account balance; say it, since every run
-      // spends from it.
-      const body = (await res.json().catch(() => null)) as {
-        tasks?: Array<{ result?: Array<{ money?: { balance?: number } }> }>;
-      } | null;
-      const balance = body?.tasks?.[0]?.result?.[0]?.money?.balance;
       return {
         success: true,
-        message:
-          typeof balance === 'number'
-            ? `Credentials work. Balance $${balance.toFixed(2)}.`
-            : 'DataForSEO credentials work.',
-      };
-    } catch (error) {
+        message: `Local Unbrowse node verified at ${nodeUrl} ($0.00 local cost).`,
+      }; catch (error) {
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Test failed.',

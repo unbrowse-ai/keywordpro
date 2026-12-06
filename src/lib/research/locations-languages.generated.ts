@@ -29,13 +29,13 @@ export type DfsCatalogLocation = {
 };
 
 export const DFS_TARGETING_SOURCE_URLS = {
-  "labs": "https://api.dataforseo.com/v3/dataforseo_labs/locations_and_languages",
-  "bingKeywordsLocations": "https://api.dataforseo.com/v3/keywords_data/bing/locations",
-  "bingKeywordsLanguages": "https://api.dataforseo.com/v3/keywords_data/bing/languages",
-  "bingSearchVolumeHistory": "https://api.dataforseo.com/v3/keywords_data/bing/search_volume_history/locations_and_languages",
-  "bingKeywordPerformance": "https://api.dataforseo.com/v3/keywords_data/bing/keyword_performance/locations_and_languages",
-  "bingSerpLocations": "https://api.dataforseo.com/v3/serp/bing/locations",
-  "bingSerpLanguages": "https://api.dataforseo.com/v3/serp/bing/languages"
+  "labs": "static-catalog://locations/v3/dataforseo_labs/locations_and_languages",
+  "bingKeywordsLocations": "static-catalog://locations/v3/keywords_data/bing/locations",
+  "bingKeywordsLanguages": "static-catalog://locations/v3/keywords_data/bing/languages",
+  "bingSearchVolumeHistory": "static-catalog://locations/v3/keywords_data/bing/search_volume_history/locations_and_languages",
+  "bingKeywordPerformance": "static-catalog://locations/v3/keywords_data/bing/keyword_performance/locations_and_languages",
+  "bingSerpLocations": "static-catalog://locations/v3/serp/bing/locations",
+  "bingSerpLanguages": "static-catalog://locations/v3/serp/bing/languages"
 } as const;
 
 export const DFS_CATALOG_SOURCE_URL = DFS_TARGETING_SOURCE_URLS.labs;
