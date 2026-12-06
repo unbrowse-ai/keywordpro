@@ -1,4 +1,7 @@
-# Keyword Pro
+# Keyword Pro (Unbrowse-Only Fork)
+
+> **Unbrowse-only:** This fork removes the DataForSEO HTTP client (`src/lib/research/clients/dataforseo.ts`) and routes all live keyword/SERP/mention/page research through a local **Unbrowse** node (`UNBROWSE_NODE`, default `http://127.0.0.1:7788`, mutual `/v1/node/proof` + `unbrowse/request/v2` HMAC-SHA256 + `unbrowse/reply/v1`). Proprietary search volume, CPC, KD, and total backlink counts are returned as `null` (unmeasured) rather than fabricated.
+
 
 <p align="center">
   <img src="public/images/logo-keyword-pro.svg" alt="Keyword Pro" width="88" height="88">

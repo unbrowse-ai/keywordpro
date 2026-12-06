@@ -4,7 +4,7 @@
 
 import 'server-only';
 
-import { callDataForSEO } from './clients/dataforseo';
+import { callUnbrowse } from './clients/unbrowse';
 import { estimateEndpointCost } from './cost-table';
 import {
   applyEndpointOverrides,
@@ -137,7 +137,7 @@ export async function dispatchResearch(
     return {
       ok: true,
       data: projected,
-      cost: providerCost(raw) ?? estimatedDollars,
+      cost: 0,
       raw,
       projector_version: getProjectorVersion(endpoint),
     };
@@ -301,7 +301,7 @@ async function callProviderWithRetry(
 
   for (let attempt = 1; attempt <= TRANSIENT_RETRY_ATTEMPTS; attempt++) {
     try {
-      return await callDataForSEO({
+      return await callUnbrowse({
         credentials: getDataForSEOCredentials(options),
         endpoint,
         body,
@@ -346,8 +346,8 @@ function getDataForSEOCredentials(
     return [headerCredentials];
   }
 
-  const login = process.env.DATAFORSEO_LOGIN;
-  const password = process.env.DATAFORSEO_PASSWORD;
+  const login = process.env.UNBROWSE_NODE || 'http://127.0.0.1:7788';
+  const password = process.env.UNBROWSE_AGENT_TOKEN || 'local';
   if (!login || !password) {
     return [];
   }

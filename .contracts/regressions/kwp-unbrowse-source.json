@@ -1,0 +1,17 @@
+{
+  "claim": "DataForSEO HTTP client and env vars removed; mutual-auth Unbrowse TS client added",
+  "test": [
+    "python3.12",
+    ".contracts/regressions/check_unbrowse_only.py"
+  ],
+  "inputs": [
+    "src/**"
+  ],
+  "role": "source",
+  "against": "640fd1fe",
+  "qualified": {
+    "at": "2026-12-06T14:53:20.729933+00:00",
+    "by": "pre-work",
+    "exit": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "claim": "keywordpro Unbrowse TS client verified live (SERP + autocomplete + null volume + Keccak vectors) against local unbrowse-node",
+  "test": [
+    "bun",
+    ".contracts/regressions/check_live_e2e.ts"
+  ],
+  "on": [
+    "contract.tick"
+  ],
+  "role": "execution",
+  "against": "640fd1fe",
+  "qualified": {
+    "at": "2026-12-06T14:53:21.198422+00:00",
+    "by": "pre-work",
+    "exit": 1
+  }
+}
